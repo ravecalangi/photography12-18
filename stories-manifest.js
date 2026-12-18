@@ -1,0 +1,4 @@
+﻿const MANIFEST = {
+  'webp-kaye-xavier': ['A9_05274.webp', 'A9_05671.webp', 'A9_05882.webp', 'A9_05921.webp', 'A9_05974.webp', 'A9_06219.webp', 'banner.webp', 'LEM_8216.webp', 'LEM_8232.webp', 'LEM_8233.webp', 'LEM_8345.webp', 'LEM_8390.webp', 'LEM_8391.webp', 'LEM_8501.webp', 'LEM_8509.webp', 'LEM_8582-2.webp', 'LEM_8643-2.webp', 'LEM_8827.webp', 'LEM_8889.webp', 'LEM_8980.webp', 'LEM_8994.webp', 'LEM_9505.webp', 'LEM_9514.webp', 'LEM_9526.webp', 'LEM_9533.webp', 'NIK06273.webp', 'NIK06406.webp', 'NIK06453.webp', 'NIK06577.webp', 'NIK06954.webp', 'NIK07115-2.webp', 'NIK07153.webp', 'NIK07245.webp', 'NIK07253.webp'],
+  'webp-kevin-cindy': ['5.webp', '12.webp', '50(4).webp', '73.webp', '89.webp', '104.webp', '165.webp', '227.webp', '237.webp', '283.webp', '287.webp', '392.webp', '403.webp', '469(3).webp', '491.webp', '493.webp', '496.webp', '502.webp', '538.webp', '568.webp', '625.webp'],
+};

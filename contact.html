@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components/shared.css">
+<style>
+  :root {
+    --bg: #fff;
+    --red: #000;
+    --red-soft: rgba(0, 0, 0, .28);
+    --text: #000;
+    --form-font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--form-font); color: var(--red); -webkit-font-smoothing: antialiased; }
+
+  .nav{background:#fff !important;border-bottom-color:transparent !important;color:#000 !important}
+  .nav.stuck{border-bottom-color:rgba(0,0,0,.1) !important}
+  .menu-ov{background:#fff !important;color:#000 !important}
+  .music{mix-blend-mode:normal !important;color:#000 !important}
+
+  /* footer: white bg, black text */
+  #site-footer, #site-footer > *{background:#fff !important;color:#000 !important;border-top-color:rgba(0,0,0,.1) !important}
+  #site-footer a, #site-footer p, #site-footer span, #site-footer li, #site-footer small,
+  #site-footer h1, #site-footer h2, #site-footer h3, #site-footer h4, #site-footer div{color:#000 !important}
+
+  /* layout: more spacing, smaller text */
+  .contact {
+    max-width: 1400px;
+    margin: 80px auto 0;
+    padding: 180px 80px 180px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: 100px;
+    align-items: start;
+  }
+
+  /* Hanken Grotesk, regular, 14px sa buong contact form */
+  .contact__form { margin-top: -60px; font-family: var(--form-font); font-weight: 400; font-size: 14px; }
+  .contact__intro {
+    font-size: 14px;
+    letter-spacing: .06em;
+    margin-bottom: 60px;
+    font-weight: 400;
+  }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  .field { display: flex; flex-direction: column; gap: 0; min-width: 0; position: relative; }
+  .field--full { grid-column: 1 / -1; }
+
+  label {
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  input, textarea {
+    font-family: var(--form-font);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--red-soft);
+    border-radius: 0;
+    padding: 12px 0;
+    width: 100%;
+    outline: none;
+    transition: border-color .25s;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #000;
+    font-family: var(--form-font);
+    font-weight: 400;
+    transition: color .3s ease;
+  }
+
+  input:focus::placeholder, textarea:focus::placeholder {
+    color: #999;
+  }
+
+  input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    color: #000;
+    font-family: var(--form-font);
+    font-weight: 400;
+  }
+
+  input[type="date"]:focus::-webkit-datetime-edit-fields-wrapper {
+    color: #999;
+  }
+
+  /* Prevent autofill background color */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: var(--text) !important;
+  }
+
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+  input:focus, textarea:focus { border-bottom-color: var(--red); }
+  input:focus-visible, textarea:focus-visible { border-bottom-width: 1px; }
+  input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+
+  .submit-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; margin-top: 20px; }
+  /* .submit-row para hindi tamaan ang Menu at Close buttons */
+  .submit-row button {
+    font-family: var(--form-font);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .08em;
+    color: var(--red);
+    background: transparent;
+    border: 1px solid var(--red);
+    padding: 14px 44px;
+    cursor: pointer;
+    transition: background .25s, color .25s;
+  }
+  .submit-row button:hover { background: var(--red); color: #fff; }
+  .submit-row button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+  .status { font-family: var(--form-font); font-size: 14px; color: var(--text); font-weight: 400; }
+
+  /* right: image */
+  .contact__image { aspect-ratio: 4 / 5; width: 100%; background: #120705; overflow: hidden; }
+  .contact__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* gradient placeholder */
+  .contact__ph {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse 75% 60% at 70% 26%, rgba(206,126,96,.95) 0%, rgba(176,98,72,.55) 32%, rgba(120,60,40,0) 70%),
+      radial-gradient(ellipse 70% 55% at 8% 96%, #3d1a11 0%, rgba(61,26,17,0) 70%),
+      radial-gradient(ellipse 120% 45% at 50% 118%, #080302 0%, rgba(8,3,2,0) 75%),
+      linear-gradient(180deg, #2b130c 0%, #140806 100%);
+  }
+
+  @media (max-width: 1100px) {
+    .contact { gap: 72px; padding: 200px 40px 140px; }
+  }
+  @media (max-width: 860px) {
+    .contact { grid-template-columns: 1fr; gap: 72px; padding: 150px 24px 100px; }
+    .contact__form { margin-top: 0; }
+    .contact__intro { margin-bottom: 56px; }
+    .contact__image { order: 2; }
+  }
+  @media (max-width: 480px) {
+    form { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  /* Banner image */
+  .banner-image {
+    width: 100%;
+    height: 70vh;
+    min-height: 500px;
+    max-height: 800px;
+    background: #f5f5f5;
+  }
+
+  .banner-ph {
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(to top, rgba(0,0,0,.4) 0%, transparent 40%),
+      radial-gradient(ellipse 80% 60% at 65% 35%, rgba(180,140,110,.85) 0%, rgba(140,100,80,.5) 40%, rgba(80,50,40,0) 75%),
+      radial-gradient(ellipse 70% 50% at 20% 80%, #3d2a1f 0%, rgba(61,42,31,0) 65%),
+      linear-gradient(135deg, #2b1f18 0%, #1a120e 100%);
+  }
+
+  @media (max-width: 860px) {
+    .banner-image {
+      height: 50vh;
+      min-height: 400px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="contact" id="contact">
+
+  <div class="contact__form">
+    <p class="contact__intro">Let’s talk about your wedding</p>
+
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Full name*" autocomplete="name" aria-label="Full name" required>
+      </div>
+      <div class="field">
+        <label for="partner">Partner’s full name</label>
+        <input id="partner" name="partner" type="text" placeholder="Partner's full name*" aria-label="Partner's full name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Email*" autocomplete="email" aria-label="Email" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" aria-label="Phone number">
+      </div>
+
+      <div class="field">
+        <label for="based">Where are you based</label>
+        <input id="based" name="based" type="text" placeholder="Where are you based" aria-label="Where are you based">
+      </div>
+      <div class="field">
+        <label for="package">Package you’re interested in</label>
+        <input id="package" name="package" type="text" placeholder="Package you're interested in" aria-label="Package you're interested in">
+      </div>
+
+      <div class="field">
+        <label for="location">Wedding location</label>
+        <input id="location" name="location" type="text" placeholder="Wedding location" aria-label="Wedding location">
+      </div>
+      <div class="field">
+        <label for="date">Wedding date</label>
+        <input id="date" name="date" type="date" placeholder="Wedding date" aria-label="Wedding date">
+      </div>
+
+      <div class="field field--full">
+        <label for="story">Tell me about your wedding</label>
+        <textarea id="story" name="story" rows="4" placeholder="Tell me about your wedding" aria-label="Tell me about your wedding"></textarea>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit">Submit</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="contact__image">
+    <!-- Gradient placeholder. Pag may photo na: palitan ng <img alt="" src="photo.jpg"> -->
+    <div class="contact__ph" role="img" aria-label=""></div>
+  </div>
+
+</section>
+
+<section class="banner-image">
+  <div class="banner-ph" role="img" aria-label="Banner image"></div>
+</section>
+
+<div id="site-footer"></div>
+<script src="components/components.js"></script>
+
+<script>
+  // Demo lang: palitan ng actual submit (Formspree, EmailJS, backend, etc.)
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      status.textContent = 'Please fill in name, partner’s name and email.';
+      form.reportValidity();
+      return;
+    }
+    status.textContent = 'Thank you, we’ll be in touch soon.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
