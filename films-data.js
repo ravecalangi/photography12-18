@@ -38,7 +38,7 @@ var FILMS=[
   desc:"Vows in a historic church, followed by an evening of dinner and dancing.",
   imgs:[]},
 
- {slug:"Josh-Charmaine",    full:"videos_web/Josh-Charmainesmp4",    n:"Josh & Charmaine",    y:2026, yt:"",
+ {slug:"Josh-Charmaine",    full:"videos_web/Josh-Charmaine.mp4",    n:"Josh & Charmaine",    y:2026, yt:"",
   meta:["2026","Venue: Antipolo","Videography: Ouro Studio"],
   desc:"A hillside wedding with a view of the city lights and a very loud dance floor.",
   imgs:[]},
