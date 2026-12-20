@@ -113,16 +113,15 @@ body:has(.lb.on) .totop{display:none}
    link ng stories.html.
    ========================================================= */
 const STORIES = {
-  'mia-liam': {
-    names: 'Mia + Liam',
+  'kaye-xavier': {
+    names: 'Kaye + Xavier',
     date:  'March, 2026',
     place: 'Tagaytay',
-    // Lahat ng .webp sa folder na ito ay awtomatikong lalabas (galing sa stories-manifest.js)
     folder: 'images/stories/webp-kaye-xavier/'
   },
 
-  'sofia-daniel': {
-    names: 'Sofia + Daniel',
+  'kevin-cindy': {
+    names: 'Kevin + Cindy',
     date:  'January, 2026',
     place: 'Batangas',
     folder: 'images/stories/webp-kevin-cindy/'
@@ -169,6 +168,11 @@ function start() {
 
   Promise.all(files.map(load)).then(list => {
     const items = list.filter(Boolean);
+    // Shuffle — Fisher-Yates
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
     items.forEach((it, i) => { it.img.alt = story.names + ' — photo ' + String(i + 1).padStart(2, '0'); });
     buildRows(items);
     setupLightbox(items.map(it => it.img));

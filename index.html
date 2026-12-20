@@ -68,7 +68,7 @@
 
   /* TAGLINE */
   .tagline{padding:clamp(100px,20vh,200px) var(--gutter)}
-  .tagline h2{font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:500;font-size:clamp(17px,2vw,26px);line-height:1.5;letter-spacing:-.02em;color:#d6d3d1;text-align:center;text-wrap:balance;max-width:680px;margin:0 auto;text-transform:uppercase}
+  .tagline h2{font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:500;font-size:clamp(17px,2vw,26px);line-height:1.5;letter-spacing:-.02em;color:#d6d3d1;text-align:center;max-width:900px;margin:0 auto;text-transform:uppercase}
 
   /* HERO */
   .hero{position:relative;min-height:100svh;background:var(--maroon);color:#fff;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:var(--gutter);align-items:center}
@@ -128,7 +128,7 @@
 
   /* BANNER */
   .banner{position:relative;display:grid;place-items:end center;min-height:70svh;padding:120px var(--gutter) 48px;text-align:center;color:#fff}
-  .banner .bg{position:absolute;inset:0}
+  .banner .bg{position:absolute;inset:0 var(--gutter)}
   .banner .bg::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
   .banner .inner{position:relative;z-index:1}
   .banner h2{font-family:"Instrument Sans",system-ui,sans-serif;font-style:italic;font-weight:400;font-size:clamp(32px,4.5vw,64px);line-height:1.1}
@@ -186,7 +186,7 @@
 
 <!-- TAGLINE -->
 <section class="tagline">
-  <h2 class="rv">Where artistry meets cinematography, we capture meaningful moments that tell a story.</h2>
+  <h2 class="rv">Where artistry meets cinematography,<br>we capture meaningful moments that tell a story.</h2>
 </section>
 
 <!-- HERO -->
@@ -195,7 +195,7 @@
     <span class="up">Photography + Films</span>
     <p>Quiet, honest wedding stories on film and digital. Based in New Zealand, available everywhere.</p>
   </div>
-  <div class="ph pic g1"><span>Hero portrait 3:4</span></div>
+  <div class="ph pic g1" style="--img:url('images/home/banner2.jpg')"><span>Hero portrait 3:4</span></div>
   <div class="meta up dim">Now booking<br>2027 — 2028</div>
   <div class="line"></div>
 </section>
@@ -203,13 +203,13 @@
 <!-- INTRO -->
 <section class="intro" id="about">
   <div class="l up dim">( About )</div>
-  <p class="rv">We don't direct the day, we <em>keep</em> it. Real laughter, shaky hands, the tita crying before you do. Your wedding, exactly as it felt.</p>
+  <p class="rv">We don't direct the day, we <em>let it unfold.</em> All the little moments you might not even notice. We're here to document it all, just as it happened, just as it felt.</p>
 </section>
 
 <!-- STORIES -->
 <section id="stories">
   <div class="story s1">
-    <div class="ph a rv g2"><span>Portrait 4:5</span></div>
+    <div class="ph a rv g2" style="--img:url('images/home/banner3.jpg')"><span>Portrait 4:5</span></div>
     <div class="ph b rv g3"><span>Portrait 3:4</span></div>
     <div class="cap rv"><b>Kiara + Miguel</b><span class="dim">Tagaytay — Nov 2026</span></div>
   </div>
